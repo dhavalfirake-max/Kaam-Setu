@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KAAM-SETU · Har Hunar Ki Pehchaan</title>
+<style>
+:root{--bg:#f3f5f9;--cd:#fff;--tx:#16213d;--mu:#5a6580;--bd:#dde2ee;--pr:#2a3f8f;--on:#fff;--pb:#e8edfb;--cta:#ffc400;--ct:#16213d;--ok:#14804f;--ob:#dff3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--cd:#171f35;--tx:#eef1fa;--mu:#9aa6c4;--bd:#2b3552;--pr:#9db8ff;--on:#0e1424;--pb:#222c4a;--ok:#4cc790;--ob:#14301f}}
+:root[data-theme="dark"]{--bg:#0e1424;--cd:#171f35;--tx:#eef1fa;--mu:#9aa6c4;--bd:#2b3552;--pr:#9db8ff;--on:#0e1424;--pb:#222c4a;--ok:#4cc790;--ob:#14301f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:auto;padding:12px 12px 92px}
+h1{font-size:23px;font-weight:800;letter-spacing:-.02em;margin:2px 0;display:inline-block;border-bottom:4px solid var(--cta)}
+h2{font-size:17px;margin:16px 0 8px}h3{font-size:15px;margin:0}p{margin:4px 0}
+.sub{color:var(--mu);font-size:13px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:12px;margin:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}.f{flex:1;min-width:130px}
+input,select,textarea,button{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:9px 10px;max-width:100%}
+input,select,textarea{width:100%}.row>select{width:auto;flex:1}
+button{cursor:pointer}.b{background:var(--cta);color:var(--ct);border-color:var(--cta);font-weight:700}.g{background:none}
+:focus-visible{outline:3px solid var(--pr);outline-offset:2px}
+.ch{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--pb);color:var(--pr);border:0;margin:2px 4px 2px 0}
+.ch.on{background:var(--pr);color:var(--on)}.ch.ok{background:var(--ob);color:var(--ok)}
+.av{width:46px;height:46px;border-radius:50%;background:var(--pb);display:grid;place-items:center;font-size:24px;flex:none}
+.bar{height:8px;border-radius:9px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.idc{border:2px solid var(--tx);border-radius:12px;overflow:hidden;background:var(--cd);margin:10px 0}
+.idc>b{display:block;background:var(--cta);color:var(--ct);padding:6px 12px;font-weight:800}
+.qr{background:#fff;padding:8px;border-radius:8px;line-height:0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--cd);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;max-width:150px;border:0;border-radius:0;background:none;font-size:12px;padding:8px 2px}
+nav button.on{color:var(--pr);font-weight:700}nav b{display:block;font-size:18px}
+.ba{position:relative;height:170px;border-radius:12px;overflow:hidden;margin:6px 0}
+.ba .im{position:absolute;inset:0}
+.ba b{position:absolute;top:8px;left:8px;background:#000a;color:#fff;font-size:11px;padding:2px 8px;border-radius:9px}
+.ba .im+.im b{left:auto;right:8px}
+.ba:after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:#fff;pointer-events:none}
+.ba input{position:absolute;inset:0;opacity:0;height:100%;cursor:ew-resize;padding:0}
+.sc{overflow-x:auto}table{border-collapse:collapse;min-width:100%}td,th{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left;font-size:13px;white-space:nowrap}
+#tt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:8px 14px;border-radius:99px;font-size:13px;z-index:9}
+label{font-size:13px;color:var(--mu);display:block;margin:8px 0 3px}
+</style></head><body><main>
+<div class="row sp"><div><h1>KAAM-SETU</h1><p class="sub">Har Hunar Ki Pehchaan. Har Worker Ko Kaam.</p></div><select id="lg" style="width:auto"><option>English</option><option>हिन्दी</option><option>मराठी</option></select></div>
+
+<section id="v-find"><div class="card"><input id="q" data-p="ph"><div id="tc" style="margin:8px 0"></div><div class="row"><select id="ci"></select><select id="so"><option value="m">Best match</option><option value="r">Top rated</option><option value="x">Most experienced</option><option value="n">Nearest</option></select></div><p class="sub" id="stat"></p></div><div id="cmpd"></div><div id="ls"></div></section>
+
+<section id="v-join" hidden>
+<div class="card"><h2 data-t="speak" style="margin:0 0 8px"></h2>
+<div class="row"><select id="vl"><option value="hi-IN">हिन्दी</option><option value="mr-IN">मराठी</option><option value="en-IN">English</option></select><button class="b" onclick="listen()">🎙️ Speak</button></div>
+<textarea id="vt" rows="2" style="margin-top:8px" placeholder="Mera naam Raju hai, main 8 saal se electrician hoon, Pune mein, 800 rupaye din"></textarea>
+<div class="row" style="margin-top:6px"><button onclick="fill()">✨ Auto-fill</button><span id="dt" class="sub"></span></div></div>
+<div class="card"><label>Name</label><input id="jn">
+<div class="row"><div class="f"><label>Trade</label><select id="jt"></select></div><div class="f"><label>Experience (years)</label><input id="jx" type="number" min="0" max="50"></div></div>
+<div class="row"><div class="f"><label>City</label><select id="jc"></select></div><div class="f"><label>Daily rate (₹)</label><input id="jw" type="number" min="0"></div></div>
+<div class="row"><div class="f"><label>Availability</label><select id="ja"><option value="1">Available now</option><option value="0">Busy for now</option></select></div><div class="f"><label>Languages</label><input id="jl" placeholder="Hindi, Marathi"></div></div>
+<label>Skills (comma separated, optional)</label><input id="js" placeholder="House wiring, MCB panels">
+<h2>First project (optional)</h2><input id="jpt" placeholder="Project title"><textarea id="jpd" rows="2" placeholder="What did you do?" style="margin-top:6px"></textarea>
+<div class="row"><div class="f"><label>Before photo</label><input id="jb" type="file" accept="image/*"></div><div class="f"><label>After photo</label><input id="jf" type="file" accept="image/*"></div></div>
+<button class="b" data-t="mk" onclick="mkW()" style="margin-top:12px;width:100%"></button></div></section>
+
+<section id="v-post" hidden><div class="card"><label>What work do you need?</label><input id="pt" placeholder="e.g. Rewire a 2BHK flat">
+<div class="row"><div class="f"><label>Trade</label><select id="pr"></select></div><div class="f"><label>City</label><select id="pc"></select></div></div>
+<label>Skills needed (optional)</label><input id="ps" placeholder="wiring, mcb">
+<div class="row"><div class="f"><label>Budget (₹/day)</label><input id="pb" type="number"></div><div class="f"><label>Duration (days)</label><input id="pd" type="number"></div></div>
+<button class="b" data-t="pj" onclick="post()" style="margin-top:12px;width:100%"></button></div><div id="pm"></div></section>
+
+<section id="v-dash" hidden></section>
+
+<section id="v-about" hidden><div class="card"><h2 style="margin-top:0">What makes it work on a real site</h2>
+<p><b>Speak, don’t type.</b> Workers describe themselves in Hindi, Marathi or English and the profile fills itself in.</p>
+<p><b>A QR identity.</b> Every worker gets an ID card that opens their portfolio with one scan, at a naka, on a site or on WhatsApp.</p>
+<p><b>Proof, not claims.</b> Before and after photos, customer-confirmed projects and ratings build an explainable Trust Score.</p>
+<p><b>Matches you can read.</b> Each match shows why it ranked: trade, skills, distance, rating, availability, verification.</p>
+<p><b>Privacy first.</b> Contact details are shared only after a job request. ID checks keep a verified flag, never the ID number.</p></div>
+<div class="card"><h2 style="margin-top:0">How we will measure impact</h2><p>Profile created in under 2 minutes by voice. 60% of workers with a customer-confirmed project within 30 days. Median time from job post to first shortlist under 24 hours. Repeat-hire rate and days worked per month.</p></div>
+<div class="card"><h2 style="margin-top:0">Next</h2><p>WhatsApp and IVR onboarding, DigiLocker e-KYC, UPI wage records, offline-first PWA, ML ranking once hiring data exists, fair-wage and safety alerts.</p></div></section>
+
+<section id="v-prof" hidden></section>
+</main><nav></nav><div id="tt" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CITY={Pune:[18.52,73.86],Mumbai:[19.08,72.88],Nashik:[20,73.79],Kolhapur:[16.7,74.24]},
+SK={electrician:['House wiring','Fan and light fitting','MCB repair'],plumber:['Leak repair','Bathroom fitting','Pipeline'],mason:['Brick work','Plastering','Tiling'],carpenter:['Door frames','Furniture repair','Modular work'],painter:['Wall putty','Interior paint','Waterproofing'],welder:['Gate and grill','Structural welding','Repairs']},
+TR=Object.keys(SK),EM={electrician:'⚡',plumber:'🚰',mason:'🧱',carpenter:'🪚',painter:'🎨',welder:'🔥'},
+AL={electrician:/electric|bijli|बिजली|वीज|इलेक्ट्र[िी]शियन|wiring/i,plumber:/plumb|\bnal\b|नल|प्लंबर|pipe/i,mason:/mason|mistri|मिस्त्री|brick|tiling/i,carpenter:/carpent|badhai|बढ़ई|बढई|सुतार|furniture|wood/i,painter:/paint|\brang\b|रंग|पेंटर|putty/i,welder:/weld|वेल्डर|fabricat/i},
+T={find:['Find','खोजें','शोधा'],join:['Join','जुड़ें','सामील व्हा'],post:['Post job','काम डालें','काम टाका'],dash:['Dashboard','डैशबोर्ड','डॅशबोर्ड'],about:['About','परिचय','माहिती'],speak:['Speak your profile','बोलकर प्रोफ़ाइल बनाएँ','बोलून प्रोफाइल बनवा'],mk:['Create my KAAM-SETU ID','मेरी KAAM-SETU आईडी बनाएँ','माझा KAAM-SETU आयडी तयार करा'],ph:['Search trade, skill or city…','काम, हुनर या शहर खोजें…','काम, कौशल्य किंवा शहर शोधा…'],av:['Available now','अभी उपलब्ध','आत्ता उपलब्ध'],vf:['ID verified','पहचान सत्यापित','ओळख सत्यापित'],ap:['Apply','आवेदन करें','अर्ज करा'],vw:['View profile','प्रोफ़ाइल देखें','प्रोफाइल पहा'],pj:['Post job and find matches','काम डालें और सही कारीगर पाएँ','काम टाका आणि योग्य कारागीर मिळवा']};
+let LI=0,CP=[],CJ=0,DM='c',ME='KS-1001';const F={tr:'',av:0,vf:0,x5:0},t=k=>T[k][LI];
+const W=[
+['KS-1001','Ramesh Pawar','electrician','House wiring,MCB panels,Inverter fitting',12,'Pune',[18.56,73.81],1,1,4.8,46,900,'Marathi, Hindi','Flat rewiring, Baner|Old aluminium wiring replaced with copper and a new MCB board;Inverter setup, Aundh|Battery and inverter wired with a safe changeover'],
+['KS-1002','Sunita Jadhav','painter','Wall putty,Texture paint,Waterproofing',7,'Pune',[18.5,73.92],1,1,4.6,31,700,'Marathi, Hindi','2BHK repaint, Hadapsar|Putty, primer and two coats, finished in 4 days'],
+['KS-1003','Imran Shaikh','plumber','Leak repair,Bathroom fitting,Pipeline',9,'Mumbai',[19.1,72.86],0,1,4.7,58,850,'Hindi, Urdu','Bathroom remodel, Andheri|Concealed piping and new fittings'],
+['KS-1004','Mahadev Kamble','mason','Brick work,Plastering,Tiling',15,'Kolhapur',[16.71,74.25],1,1,4.9,72,1000,'Marathi, Hindi','Compound wall, 120 ft|Brick wall with plaster and weather coat;Kitchen tiling|Floor and dado tiles with even joints'],
+['KS-1005','Gopal Sutar','carpenter','Modular kitchen,Door frames,Furniture polish',10,'Nashik',[19.99,73.78],1,0,4.4,22,950,'Marathi, Hindi','Wardrobe build|Plywood wardrobe with soft-close fittings'],
+['KS-1006','Anil Yadav','welder','Gate fabrication,Grill work,Structural welding',6,'Pune',[18.62,73.8],1,1,4.5,19,800,'Hindi','Main gate, Wakad|MS gate with powder-coat finish'],
+['KS-1007','Savita Patil','painter','Interior paint,Wall putty,Stencil work',5,'Kolhapur',[16.69,74.22],1,1,4.6,14,650,'Marathi','Shop repaint|Fresh coat for a 400 sq ft shop'],
+['KS-1008','Vikas More','plumber','Leak repair,Tap fitting',4,'Pune',[18.48,73.85],1,0,4.2,9,650,'Marathi, Hindi','Kitchen tap fix|Leaking tap replaced']
+].map(a=>({id:a[0],n:a[1],t:a[2],s:a[3].split(','),x:a[4],c:a[5],g:a[6],av:a[7],v:a[8],r:a[9],j:a[10],w:a[11],l:a[12],h:[],p:a[13].split(';').map(q=>{q=q.split('|');return{t:q[0],d:q[1],ok:1}})})),
+J=[{id:1,t:'Rewire a 2BHK flat',tr:'electrician',sk:['wiring','mcb'],c:'Pune',b:1000,d:4,by:'Anjali (homeowner)',ap:{'KS-1001':'applied'}},{id:2,t:'Waterproof terrace and repaint',tr:'painter',sk:['waterproofing'],c:'Pune',b:750,d:6,by:'Shree Builders',ap:{}},{id:3,t:'Compound wall repair',tr:'mason',sk:['brick'],c:'Kolhapur',b:1000,d:5,by:'Patil Contractors',ap:{}}],
+N=['Welcome to KAAM-SETU. Post a job or join as a worker.'];
+const log=m=>{N.unshift(new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'  '+m)},
+ch=(x,c='')=>`<span class="ch ${c}">${x}</span>`,
+km=(a,b)=>{const r=Math.PI/180,h=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(h))},
+ts=w=>Math.round(w.r*8+Math.min(25,w.j/2)+(w.v?20:0)+Math.min(15,w.p.filter(p=>p.ok).length*7)),
+trade=x=>TR.find(k=>AL[k].test(x)),
+bg=x=>x[0]=='b'?`url(${x}) center/cover`:x;
+function mt(w,q){let s=0,y=[];if(q.tr&&w.t==q.tr){s+=45;y.push('Same trade')}
+const o=q.sk.filter(k=>w.s.join(' ').toLowerCase().includes(k)).length;if(o){s+=Math.min(20,o*10);y.push('Skill match')}
+if(q.c){const d=km(w.g,CITY[q.c]);if(d<25){s+=15;y.push(Math.round(d)+' km away')}else if(d<60){s+=8;y.push(Math.round(d)+' km away')}}
+s+=w.r*2;if(w.r>=4.5)y.push('Rated '+w.r.toFixed(1));if(w.av){s+=5;y.push('Available')}if(w.v){s+=5;y.push('ID verified')}
+return{s:Math.min(99,Math.round(s)),y}}
+function toast(m){const e=$('#tt');e.textContent=m;e.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>e.hidden=true,2600)}
+function lang(){document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p))}
+
+function chips(){$('#tc').innerHTML=['',...TR].map(k=>`<button class="ch ${F.tr==k?'on':''}" onclick="F.tr='${k}';list()">${k?EM[k]+' '+k:'All'}</button>`).join('')+[['av','🟢 '+t('av')],['vf','✔ '+t('vf')],['x5','5+ years']].map(([k,l])=>`<button class="ch ${F[k]?'on':''}" onclick="F.${k}^=1;list()">${l}</button>`).join('')}
+const card=(w,d)=>`<div class="card"><div class="row"><div class="av">${EM[w.t]}</div><div style="flex:1;min-width:0"><h3>${esc(w.n)} ${w.v?ch('✔ '+t('vf'),'ok'):''}</h3><p class="sub">${w.t}, ${w.x} yrs, ${w.c}${d!=null?', '+Math.round(d)+' km away':''}</p></div><div style="text-align:right"><b>${w.r?'★ '+w.r.toFixed(1):'New'}</b><p class="sub">₹${w.w}/day</p></div></div><div>${w.s.slice(0,3).map(s=>ch(esc(s))).join('')}${w.av?ch('🟢 '+t('av'),'ok'):ch('Free from 10 Dec')}</div><div class="row sp" style="margin-top:6px"><button class="b" onclick="go('${w.id}')">${t('vw')}</button><label style="margin:0"><input type="checkbox" style="width:auto" ${CP.includes(w.id)?'checked':''} onchange="cmp('${w.id}',this.checked)"> Compare</label></div></div>`;
+function list(){chips();const c=$('#ci').value,qs=$('#q').value.toLowerCase().split(/\s+/).filter(Boolean),so=$('#so').value;
+const a=W.map(w=>({w,d:c?km(w.g,CITY[c]):0,...mt(w,{tr:F.tr,sk:qs,c})})).filter(({w,d})=>{const h=[w.n,w.t,w.s.join(' '),w.c,w.l].join(' ').toLowerCase();return qs.every(k=>h.includes(k)||trade(k)==w.t)&&(!F.tr||w.t==F.tr)&&(!F.av||w.av)&&(!F.vf||w.v)&&(!F.x5||w.x>=5)&&(!c||d<60)});
+a.sort((p,q)=>so=='r'?q.w.r-p.w.r:so=='x'?q.w.x-p.w.x:so=='n'?p.d-q.d:q.s-p.s);
+$('#stat').textContent=`${a.length} of ${W.length} workers shown, ${W.filter(w=>w.v).length} ID-verified, ${J.length} open jobs`;
+$('#ls').innerHTML=a.map(({w,d})=>card(w,c?d:null)).join('')||'<p class="sub">No workers match. Remove a filter or pick another city.</p>';cmpv()}
+function cmp(id,on){CP=CP.filter(x=>x!=id);if(on)CP.push(id);if(CP.length>3){CP.shift();list();return}cmpv()}
+function cmpv(){const a=CP.map(i=>W.find(w=>w.id==i));$('#cmpd').innerHTML=a.length<2?'':`<div class="card sc"><h3>Compare workers</h3><table><tr><th></th>${a.map(w=>`<th>${esc(w.n)}</th>`).join('')}</tr>${[['Trade',w=>w.t],['Experience',w=>w.x+' yrs'],['Rating',w=>w.r||'New'],['Jobs done',w=>w.j],['Daily rate',w=>'₹'+w.w],['Trust score',w=>ts(w)+'/100'],['ID verified',w=>w.v?'Yes':'No'],['Available',w=>w.av?'Now':'Later'],['City',w=>w.c]].map(([k,f])=>`<tr><td>${k}</td>${a.map(w=>`<td>${f(w)}</td>`).join('')}</tr>`).join('')}</table></div>`}
+
+const ba=(p,i)=>{const h=i*67%360,[a,b]=p.im||['linear-gradient(135deg,#9a9185,#5d574d)',`linear-gradient(135deg,hsl(${h},70%,58%),hsl(${(h+50)%360},70%,38%))`];
+return `<div class="ba" style="--p:50%"><div class="im" style="background:${bg(a)}"><b>Before</b></div><div class="im" style="background:${bg(b)};clip-path:inset(0 0 0 var(--p))"><b>After</b></div><input type="range" value="50" oninput="this.parentNode.style.setProperty('--p',this.value+'%')"></div>${p.im?'':'<p class="sub">Sample visual. Workers upload real photos.</p>'}`};
+function prof(id){const w=W.find(x=>x.id==id),sc=ts(w);
+$('#v-prof').innerHTML=`<button class="g" onclick="go('find')">Back</button>
+<div class="idc"><b>KAAM-SETU Worker ID</b><div class="row sp" style="padding:12px;align-items:flex-start"><div style="flex:1;min-width:150px"><h3 style="font-size:19px">${esc(w.n)}</h3><p class="sub">${EM[w.t]} ${w.t}, ${w.x} yrs, ${w.c}</p><p class="sub">${esc(w.l)}</p><p><b>${id}</b></p><div>${w.v?ch('✔ '+t('vf'),'ok'):`<button class="ch" onclick="vid('${id}')">Verify ID (demo)</button>`}${w.av?ch('🟢 '+t('av'),'ok'):ch('Free from 10 Dec')}</div></div><div class="qr" id="qr"></div></div></div>
+<div class="card"><h3>Trust score ${sc}/100</h3><div class="bar" style="margin:6px 0"><i style="width:${sc}%"></i></div><p class="sub">Rating, completed jobs, ID check and customer-confirmed projects each add points. ${w.r?'Rated '+w.r.toFixed(1)+' over '+w.j+' jobs.':'New worker, no ratings yet.'} Contact details are shared after a job request.</p><div style="margin:6px 0">${w.s.map(s=>ch(esc(s))).join('')}${ch('₹'+w.w+'/day')}</div><button class="b" onclick="hire('${w.t}')">Hire ${esc(w.n.split(' ')[0])}</button></div>
+<h2>Portfolio</h2>${w.p.map((p,i)=>`<div class="card"><h3>${esc(p.t)}</h3><p class="sub">${esc(p.d||'')}</p>${ba(p,w.x+i)}${p.ok?ch('✔ Confirmed by customer','ok'):`<button class="ch" onclick="cf('${id}',${i})">Confirm as customer (demo)</button>`}</div>`).join('')||'<p class="sub">No projects yet. Add one to build trust.</p>'}
+${w.h.length?`<h2>Work history</h2><div class="card">${w.h.map(h=>`<p>✔ ${esc(h.t)} for ${esc(h.by)}, rated ${h.r}</p>`).join('')}</div>`:''}`;
+if(window.QRCode)new QRCode($('#qr'),{text:location.href.split('#')[0]+'#'+id,width:116,height:116})}
+function vid(id){W.find(w=>w.id==id).v=1;log(id+' ID verified (demo)');toast('ID verified (demo flag only)');prof(id)}
+function cf(id,i){W.find(w=>w.id==id).p[i].ok=1;log('Project confirmed for '+id);prof(id)}
+function hire(k){$('#pr').value=k;go('post')}
+
+function listen(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast('Voice is not available here. Type instead.');
+const r=new R();r.lang=$('#vl').value;r.onresult=e=>{$('#vt').value=e.results[0][0].transcript;fill()};r.onerror=()=>toast('Microphone blocked. Type instead.');try{r.start();toast('Listening…')}catch(e){toast('Microphone blocked. Type instead.')}}
+function fill(){const x=$('#vt').value,o={};for(const k in AL)if(AL[k].test(x)){o.t=k;break}
+let m=x.match(/(\d+)\s*(?:saal|sal|years?|yrs?|वर्ष|साल)/i);if(m)o.x=m[1];
+for(const c in CITY)if(x.toLowerCase().includes(c.toLowerCase()))o.c=c;
+m=x.match(/(\d{3,4})\s*(?:rup|rs|₹|रु)/i)||x.match(/(?:₹|rs\.?)\s*(\d{3,4})/i);if(m)o.w=m[1];
+m=x.match(/(?:naam|name|नाम)\s+(?:is\s+|hai\s+|है\s+)?([A-Za-z\u0900-\u097F]+)/i);if(m)o.n=m[1];
+const M={n:'jn',t:'jt',x:'jx',c:'jc',w:'jw'};for(const k in o)$('#'+M[k]).value=o[k];
+$('#dt').textContent=Object.keys(o).length?'Detected: '+Object.values(o).join(', '):'Nothing detected. Say your name, trade, years, city and daily rate.'}
+function mkW(){const n=$('#jn').value.trim(),k=$('#jt').value,c=$('#jc').value;if(!n)return toast('Enter your name first');
+const s=$('#js').value.split(',').map(x=>x.trim()).filter(Boolean),w={id:'KS-'+(1001+W.length),n,t:k,s:s.length?s:SK[k],x:+$('#jx').value||0,c,g:CITY[c],av:+$('#ja').value,v:0,r:0,j:0,w:+$('#jw').value||600,l:$('#jl').value||'Hindi',h:[],p:[]},pt=$('#jpt').value.trim();
+if(pt){const f=i=>{const x=$(i).files[0];return x?URL.createObjectURL(x):''},b=f('#jb'),a=f('#jf');w.p.push({t:pt,d:$('#jpd').value,ok:0,im:b&&a?[b,a]:null})}
+W.push(w);log(n+' joined as '+w.id);toast('Your Worker ID is '+w.id);go(w.id)}
+
+function post(){const ti=$('#pt').value.trim();if(!ti)return toast('Add a job title first');
+const j={id:J.length+1,t:ti,tr:$('#pr').value,sk:$('#ps').value.toLowerCase().split(',').map(x=>x.trim()).filter(Boolean),c:$('#pc').value,b:+$('#pb').value||0,d:+$('#pd').value||1,by:'You',ap:{}};
+J.push(j);CJ=j.id;$('#pt').value='';log('Job posted: '+ti);toast('Job posted. Top matches below.');route(1)}
+const mj=j=>W.filter(w=>w.t==j.tr).map(w=>({w,...mt(w,{tr:j.tr,sk:j.sk,c:j.c})})).sort((a,b)=>b.s-a.s).slice(0,5);
+function pmatch(){const j=J.find(x=>x.id==CJ);$('#pm').innerHTML=j?`<h2>Top matches for “${esc(j.t)}”</h2>`+mj(j).map(({w,s,y})=>`<div class="card"><div class="row sp"><div><h3 style="cursor:pointer" onclick="go('${w.id}')">${esc(w.n)}</h3><p class="sub">${w.x} yrs, ${w.c}, ₹${w.w}/day</p></div><b style="color:var(--pr);font-size:20px">${s}%</b></div><div>${y.map(k=>ch(k)).join('')}</div>${j.ap[w.id]?ch(j.ap[w.id],'ok'):`<button class="b" style="margin-top:6px" onclick="st(${j.id},'${w.id}','shortlisted')">Shortlist</button>`}</div>`).join(''):''}
+function st(j,w,s){const jb=J.find(x=>x.id==j);jb.ap[w]=s;log(W.find(x=>x.id==w).n+' is '+s+' for “'+jb.t+'”');route(1)}
+function fin(j,w){const jb=J.find(x=>x.id==j),x=W.find(k=>k.id==w),r=+document.getElementById('r'+j+w).value;jb.ap[w]='done';x.r=x.j?+((x.r*x.j+r)/(x.j+1)).toFixed(2):r;x.j++;x.h.push({t:jb.t,by:jb.by,r});log(x.n+' completed “'+jb.t+'”, rated '+r);route(1)}
+function dash(){const me=W.find(w=>w.id==ME),
+tab=`<div class="row" style="margin-top:8px"><button class="ch ${DM=='c'?'on':''}" onclick="DM='c';route(1)">🏠 Customer</button><button class="ch ${DM=='w'?'on':''}" onclick="DM='w';route(1)">🛠️ Worker</button></div>`;let b;
+if(DM=='c')b=J.slice().reverse().map(j=>`<div class="card"><h3>${esc(j.t)}</h3><p class="sub">${j.tr}, ${j.c}, ₹${j.b}/day for ${j.d} days, by ${esc(j.by)}</p>${Object.entries(j.ap).map(([id,s])=>{const w=W.find(x=>x.id==id);return `<div class="row sp" style="margin-top:6px"><span style="cursor:pointer" onclick="go('${id}')"><b>${esc(w.n)}</b> ${ch(s,s=='done'?'ok':'')}</span>${s=='applied'?`<button class="b" onclick="st(${j.id},'${id}','shortlisted')">Shortlist</button>`:s=='shortlisted'?`<button class="b" onclick="st(${j.id},'${id}','hired')">Hire</button>`:s=='hired'?`<span><select id="r${j.id}${id}" style="width:auto">${[5,4,3,2,1].map(n=>`<option>${n}</option>`).join('')}</select> <button class="b" onclick="fin(${j.id},'${id}')">Complete and rate</button></span>`:''}</div>`}).join('')||'<p class="sub">No applicants yet.</p>'}<button class="g" style="margin-top:6px" onclick="CJ=${j.id};go('post')">See matches</button></div>`).join('');
+else b=`<select onchange="ME=this.value;route(1)" style="margin-top:8px">${W.map(w=>`<option value="${w.id}" ${w.id==ME?'selected':''}>${esc(w.n)}, ${w.t}</option>`).join('')}</select><div class="card row sp"><div><h3>${esc(me.n)}</h3><p class="sub">Trust ${ts(me)}/100, ${me.j} jobs, ${me.r?'rated '+me.r.toFixed(1):'new'}</p></div><button onclick="go('${ME}')">My ID and QR</button></div><h2>Jobs for you</h2>`+(J.filter(j=>j.tr==me.t).map(j=>{const m=mt(me,{tr:j.tr,sk:j.sk,c:j.c}),s=j.ap[ME];return `<div class="card"><div class="row sp"><div><h3>${esc(j.t)}</h3><p class="sub">${j.c}, ₹${j.b}/day for ${j.d} days, ${esc(j.by)}</p></div><b style="color:var(--pr);font-size:20px">${m.s}%</b></div><div>${m.y.map(k=>ch(k)).join('')}</div>${s?ch(s,s=='done'?'ok':''):`<button class="b" style="margin-top:6px" onclick="st(${j.id},'${ME}','applied')">${t('ap')}</button>`}</div>`}).join('')||'<p class="sub">No open jobs for this trade yet.</p>');
+$('#v-dash').innerHTML=tab+b+`<h2>Activity</h2><div class="card">${N.slice(0,5).map(m=>`<p class="sub">${esc(m)}</p>`).join('')}</div>`}
+
+const V=['find','join','post','dash','about'];
+function route(k){const h=location.hash.slice(1),p=W.some(w=>w.id==h),v=p?'prof':V.includes(h)?h:'find';
+[...V,'prof'].forEach(x=>$('#v-'+x).hidden=x!=v);
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
+({find:list,dash,post:pmatch,prof:()=>prof(h),join(){},about(){}})[v]();if(!k)scrollTo(0,0)}
+const go=v=>location.hash=='#'+v?route():location.hash=v;
+addEventListener('hashchange',()=>route());
+$('#jt').innerHTML=$('#pr').innerHTML=TR.map(k=>`<option value="${k}">${EM[k]} ${k}</option>`).join('');
+$('#jc').innerHTML=$('#pc').innerHTML=Object.keys(CITY).map(c=>`<option>${c}</option>`).join('');
+$('#ci').innerHTML='<option value="">📍 Any city</option>'+Object.keys(CITY).map(c=>`<option>${c}</option>`).join('');
+$('nav').innerHTML=[['find','🔎'],['join','🪪'],['post','📝'],['dash','📊'],['about','ℹ️']].map(([v,i])=>`<button data-v="${v}" onclick="go('${v}')"><b>${i}</b><span data-t="${v}"></span></button>`).join('');
+$('#pt').oninput=e=>{const k=trade(e.target.value);if(k)$('#pr').value=k};
+$('#q').oninput=$('#ci').onchange=$('#so').onchange=list;
+$('#lg').onchange=e=>{LI=e.target.selectedIndex;lang();route(1)};
+lang();route();
+</script></body></html>
